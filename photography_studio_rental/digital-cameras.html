@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Cameras - Photography Studio Equipment Rental</title>
+  <link rel="stylesheet" href="photographyrental.css" />
+  <style>
+   .equipment-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 40px auto;
+  max-width: 900px;
+  justify-content: center;
+}
+
+/* Equipment Card */
+.equipment-card {
+   background: linear-gradient(145deg, #dbeeff, #aacfff);
+  color: #1a1a2e;
+  padding: 20px;
+  border-radius: 10px;
+  width: 250px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(42, 111, 219, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.equipment-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(42, 111, 219, 0.3);
+}
+
+/* Equipment Image */
+.equipment-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background-color: #e9f2ff;
+}
+
+/* Popup Overlay */
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Popup Content */
+.popup-content {
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  max-width: 400px;
+  color: #1a1a2e;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(42, 111, 219, 0.25);
+  position: relative;
+}
+
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #777;
+  transition: color 0.2s ease;
+}
+
+.popup-close:hover {
+  color: #2a6fdb;
+}
+
+/* Rent Button */
+.rent-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #2a6fdb;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.rent-button:hover {
+  background-color: #1e4eaa;
+  transform: scale(1.05);
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <h1 class="logo">Digital Cameras</h1>
+      <nav class="nav-links">
+        <a href="index.php">Home</a>
+        <a href="digital-cameras.html" class="active">Digital Cameras</a>
+        <a href="lenses.html">Lenses</a>
+        <a href="film-cameras.html">Film Cameras</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="equipment-grid">
+    <div class="equipment-card" data-name="Mirrorless Camera" data-price="Rs. 600 per day" data-desc="Compact mirrorless camera with 24MP sensor and 4K video recording.">
+      <img src="digitalcameras photos/digital-camera1.jpeg" alt="Mirrorless Camera" class="equipment-img">
+      <h4>Mirrorless Camera</h4>
+      <p>Click for details</p>
+    </div>
+
+    <div class="equipment-card" data-name="DSLR Camera" data-price="Rs. 900 per day" data-desc="DSLR with 18-55mm kit lens, great for beginners and enthusiasts.">
+      <img src="digitalcameras photos/digital-camera2.jpeg" alt="DSLR Camera" class="equipment-img">
+      <h4>DSLR Camera</h4>
+      <p>Click for details</p>
+    </div>
+
+    <div class="equipment-card" data-name="Point & Shoot" data-price="Rs. 1000 per day" data-desc="Compact point and shoot camera, perfect for casual photography.">
+      <img src="digitalcameras photos/digitalcameras-3.webp" alt="Point & Shoot Camera" class="equipment-img">
+      <h4>Point & Shoot</h4>
+      <p>Click for details</p>
+    </div>
+  </section>
+
+  <!-- Popup Modal -->
+  <div id="popup" class="popup-overlay">
+    <div class="popup-content">
+      <span class="popup-close">&times;</span>
+      <h3 id="popup-name"></h3>
+      <p id="popup-desc"></p>
+      <p><strong>Price: </strong><span id="popup-price"></span></p>
+      <a href="login.php" class="rent-button">Rent</a>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.equipment-card');
+    const popup = document.getElementById('popup');
+    const popupName = document.getElementById('popup-name');
+    const popupDesc = document.getElementById('popup-desc');
+    const popupPrice = document.getElementById('popup-price');
+    const popupClose = document.querySelector('.popup-close');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        popupName.textContent = card.getAttribute('data-name');
+        popupDesc.textContent = card.getAttribute('data-desc');
+        popupPrice.textContent = card.getAttribute('data-price');
+        popup.style.display = 'flex';
+      });
+    });
+
+    popupClose.addEventListener('click', () => {
+      popup.style.display = 'none';
+    });
+
+    popup.addEventListener('click', (e) => {
+      if (e.target === popup) {
+        popup.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>

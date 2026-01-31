@@ -1,0 +1,426 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f0f8ff; /* light blue-ish very pale */
+  color: #1a1a2e; /* dark blue instead of dark grey/black */
+  line-height: 1.6;
+}
+a {
+  color: #1a1a2e; /* dark blue */
+  text-decoration: none;
+}
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 1rem;
+}
+
+/* Navbar */
+.navbar {
+  background: #dbeeff; /* very light blue */
+  padding: 1rem 0;
+  border-bottom: 1px solid #a3c4ff; /* lighter blue border */
+}
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2a6fdb; /* bright blue */
+}
+.nav-links a {
+  margin-left: 1.5rem;
+  font-size: 1rem;
+  color: #2a6fdb;
+}
+.nav-links .btn {
+  background: #4a90e2; /* medium blue */
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* Hero Section */
+/* Base styles for the hero section */
+.hero {
+  position: relative;
+  height: 80vh; /* Adjusted height for better content visibility */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  animation: changeBackground 15s infinite;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Darker overlay for better contrast */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+/* Button Styles */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff; /* Bright blue for buttons */
+  color: white;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+}
+
+
+
+
+
+
+
+
+
+/* Keyframes for background image animation */
+@keyframes changeBackground {
+  0% {
+    background-image: url('photography packages/birthday package.gif');
+  }
+  25% {
+    background-image: url('photography packages/weedingceromony.jpg');
+  }
+  50% {
+    background-image: url('photography packages/product photography.jpg');
+  }
+  75% {
+    background-image: url('photography packages/event photography.jpg');
+  }
+  100% {
+    background-image: url('photography packages/engagement ceromony.jpg');
+  }
+}
+
+
+/* Section Styling */
+.section {
+  padding: 4rem 1rem;
+  text-align: center;
+}
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #2a6fdb;
+}
+
+/* Cards for Equipment & Index Packages */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.card {
+  background: #dbeeff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  border: 1px solid #a3c4ff;
+}
+
+.card h4 {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  color: #2a6fdb;
+}
+.card p {
+  font-size: 0.95rem;
+  margin: 0.5rem 0 1rem;
+  color: #1a1a2e;
+}
+.card-img {
+  height: 180px;
+  background: #c3dbff;
+  border-radius: 8px;
+}
+
+/* Category Section */
+.category-section {
+  padding: 4rem 1rem;
+  background: #e6f0ff;
+  color: #1a1a2e;
+  text-align: center;
+}
+.category-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+.category-card {
+  background: #dbeeff;
+  border: 1px solid #a3c4ff;
+  border-radius: 10px;
+  width: 280px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(42, 111, 219, 0.2);
+  transition: transform 0.3s ease;
+}
+.category-card:hover {
+  transform: translateY(-5px);
+}
+.category-img {
+  width: 100%;
+  height: 180px;
+  background-color: #c3dbff;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  background-size: cover;
+  background-position: center;
+}
+.category-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: #2a6fdb;
+}
+.category-card p {
+  font-size: 0.9rem;
+  color: #4a4a8a;
+}
+
+/* Photographer Packages Grid */
+.package-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 2rem;
+  padding: 0 1rem;
+}
+.package-card {
+  background: #f7f8f8;
+  
+  padding: 1.5rem;
+  border-radius: 10px;
+  width: 280px;
+  height: 200px;
+  box-shadow: 0 0 10px #a3c4ff;
+  cursor: pointer;
+  transition: transform 0.2s;
+  border: 1px solid #a3c4ff;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.package-card:hover {
+  transform: scale(1.05);
+}
+.package-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  color: #2a6fdb;
+}
+.package-card p {
+  margin: 0;
+  font-size: 0.95rem;
+
+}
+
+/* Popup Modal Styles */
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(42, 111, 219, 0.3);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.popup-content {
+  background: #dbeeff;
+  padding: 25px;
+  border-radius: 12px;
+  max-width: 450px;
+  color: #1a1a2e;
+  text-align: center;
+  position: relative;
+  border: 1px solid #4a90e2;
+}
+.popup-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #2a6fdb;
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(to right, #e6f0ff, #f0f4ff);
+  color: #1a1a2e;
+  padding: 50px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  border-top: 3px solid #2a6fdb;
+  box-shadow: 0 -5px 15px rgba(42, 111, 219, 0.1);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+  padding-bottom: 30px;
+}
+
+.footer h3 {
+  color: #2a6fdb;
+  font-size: 1.25rem;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.footer h3::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  background-color: #2a6fdb;
+  margin-top: 6px;
+  border-radius: 2px;
+}
+
+.footer p, .footer a {
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  line-height: 1.6;
+}
+
+.footer a {
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: #1e4eaa;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #c3d9f7;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 20px;
+}
+
+.footer-contact p,
+.footer-about p,
+.footer-developer p {
+  background: #ffffffd0;
+  padding: 10px 15px;
+  border-left: 4px solid #2a6fdb;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(42, 111, 219, 0.05);
+}
+.footer-content > div {
+  transition: transform 0.3s ease;
+}
+
+.footer-content > div:hover {
+  transform: translateY(-5px);
+}
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #c3d9f7;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 20px;
+}
+
+
+/* Active Nav Link */
+.nav-links a.active {
+  color: #4a90e2;
+}
+.package-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.package-card {
+  background: linear-gradient(145deg, #dbeeff, #aacfff);
+  color: #1a1a2e;
+  padding: 1.5rem;
+  border-radius: 10px;
+  width: 280px;
+  box-shadow: 0 0 10px #a3c4ff;
+  cursor: pointer;
+  transition: transform 0.2s;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  border: 1px solid #a3c4ff;
+}
+.package-card:hover {
+  transform: scale(1.05);
+}
+.package-card h3 {
+  margin: 0.5rem 0 0.25rem;
+  color: #2a6fdb;
+}
+.package-card p {
+  margin: 0;
+  color: #1a1a2e;
+}
+.package-card:nth-child(4) {
+  margin-bottom: 60px;
+}

@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photographer Packages - Photography Studio Equipment Rental</title>
+  <link rel="stylesheet" href="photographyrental.css" />
+  <style>
+   .popup-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: #ffffff;
+  color: #1a1a2e;
+  padding: 25px 30px;
+  border-radius: 12px;
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 15px rgba(42, 111, 219, 0.25);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #888;
+  transition: color 0.2s ease;
+}
+
+.popup-close:hover {
+  color: #2a6fdb;
+}
+
+.book-now-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  background-color: #2a6fdb;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.book-now-btn:hover {
+  background-color: #1e4eaa;
+  transform: scale(1.05);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <h1 class="logo">Photographer Packages</h1>
+      <nav class="nav-links">
+        <a href="index.php">Home</a>
+        <a href="#packages" class="active">Packages</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Photographer Packages Grid -->
+  <section class="section dark-section" id="packages">
+    <h3 class="section-title">Photographer Packages</h3>
+    <div class="package-grid">
+
+      <div class="package-card" data-name="Wedding Coverage" data-price="$1200" data-desc="Full-day wedding photography with 2 professional photographers, high-res edited photos, and a highlight video.">
+        <img src="photography packages/weedingceromony.jpg" alt="Wedding Coverage" class="package-img">
+        <h3>Wedding Coverage</h3>
+        <p>Click for details</p>
+      </div>
+
+      <div class="package-card" data-name="Event Photography" data-price="$600" data-desc="Coverage for birthdays, corporate events, and school functions, including 1 photographer and edited photos.">
+        <img src="photography packages/event photography.jpg" alt="Event Photography" class="package-img">
+        <h3>Event Photography</h3>
+        <p>Click for details</p>
+      </div>
+
+      <div class="package-card" data-name="Bachelors Party" data-price="$350" data-desc="1-hour studio or outdoor session with 1 photographer, includes 15 edited high-res photos.">
+        <img src="photography packages/bachelors party.jpg" alt="Bachelors Party" class="package-img">
+        <h3>Bachelors Party</h3>
+        <p>Click for details</p>
+      </div>
+
+      <div class="package-card" data-name="Haldi Ceremony Package" data-price="$800" data-desc="Specialized coverage for Haldi ceremony including candid shots and edited photos.">
+        <img src="photography packages/haldi ceromony.jpg" alt="Haldi Ceremony" class="package-img">
+        <h3>Haldi Ceremony Package</h3>
+        <p>Click for details</p>
+      </div>
+
+      <div class="package-card" data-name="Engagement Shoot" data-price="$500" data-desc="Pre-wedding outdoor shoot with romantic and candid moments captured. Includes 20 edited images.">
+        <img src="photography packages/engagement ceromony.jpg" alt="Engagement Shoot" class="package-img">
+        <h3>Engagement Shoot</h3>
+        <p>Click for details</p>
+      </div>
+
+      <div class="package-card" data-name="Maternity Session" data-price="$400" data-desc="Comfortable studio or outdoor maternity shoot with personalized styling and 15 high-res edits.">
+        <img src="photography packages/maternity session.jpg" alt="Maternity Session" class="package-img">
+        <h3>Maternity Session</h3>
+        <p>Click for details</p>
+      </div>
+
+      <div class="package-card" data-name="Product Photography" data-price="$300" data-desc="High-quality photos for up to 15 products. Studio lighting, background options, and retouching included.">
+        <img src="photography packages/product photography.jpg" alt="Product Photography" class="package-img">
+        <h3>Product Photography</h3>
+        <p>Click for details</p>
+      </div>
+
+      <div class="package-card" data-name="Graduation Day Package" data-price="$450" data-desc="On-campus graduation shoot with individual and group portraits, includes 20 edited images.">
+        <img src="photography packages/birthday package.gif" alt="Graduation Day" class="package-img">
+        <h3>Birthday Package</h3>
+        <p>Click for details</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Popup Modal -->
+  <div id="popup" class="popup-overlay">
+    <div class="popup-content">
+      <span class="popup-close">&times;</span>
+      <h2 id="popup-name"></h2>
+      <p id="popup-desc"></p>
+      <p><strong>Price: </strong>Rs <span id="popup-price"></span></p>
+
+<div style="margin-top: 10px;">
+    <a href="login.php" class="book-now-btn">Book Now</a>
+ 
+
+</div>
+
+    </div>
+  </div>
+
+  <!-- JavaScript for Popup -->
+  <script>
+    const packages = document.querySelectorAll('.package-card');
+    const popup = document.getElementById('popup');
+    const popupName = document.getElementById('popup-name');
+    const popupDesc = document.getElementById('popup-desc');
+    const popupPrice = document.getElementById('popup-price');
+    const popupClose = document.querySelector('.popup-close');
+
+   packages.forEach(pkg => {
+  pkg.addEventListener('click', () => {
+    const name = pkg.getAttribute('data-name');
+    const desc = pkg.getAttribute('data-desc');
+   const price = pkg.getAttribute('data-price').replace('$', '');
+
+
+    popupName.textContent = name;
+    popupDesc.textContent = desc;
+    popupPrice.textContent = price;
+    popup.style.display = 'flex';
+
+    // Encode package data for the URL
+    const query = new URLSearchParams({
+      name,
+      price,
+      desc
+    }).toString();
+
+    // Set booking link
+    document.getElementById('book-now-btn').setAttribute('href', `book_package_form.php?${query}`);
+
+  });
+});
+
+    popupClose.addEventListener('click', () => {
+      popup.style.display = 'none';
+    });
+
+    popup.addEventListener('click', e => {
+      if (e.target === popup) popup.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html> 
+
