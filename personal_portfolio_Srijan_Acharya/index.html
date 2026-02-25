@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Srijan Acharya · BIM Portfolio · Final Version</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== FINAL POLISHED DESIGN SYSTEM WITH MOBILE OPTIMIZATION ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f8fafd;
+      --surface: #ffffff;
+      --primary: #0a192f;
+      --primary-dark: #020c1b;
+      --secondary: #112240;
+      --accent: #5d9bff;
+      --accent-gradient: linear-gradient(135deg, #5d9bff, #a478ff);
+      --accent-soft: #e1ebff;
+      --text: #1e2b3c;
+      --text-light: #546e7a;
+      --text-lighter: #94a3b8;
+      --border: #eef2f6;
+      --shadow-sm: 0 5px 15px rgba(0,0,0,0.02), 0 2px 5px rgba(0,0,0,0.02);
+      --shadow: 0 10px 30px -10px rgba(0,0,0,0.05), 0 5px 15px rgba(0,0,0,0.02);
+      --shadow-md: 0 20px 35px -12px rgba(93,155,255,0.15), 0 8px 20px -8px rgba(0,0,0,0.1);
+      --shadow-lg: 0 30px 50px -20px rgba(93,155,255,0.25), 0 15px 30px -10px rgba(0,0,0,0.1);
+      --radius-sm: 12px;
+      --radius: 20px;
+      --radius-lg: 28px;
+      --font-sans: 'Inter', -apple-system, system-ui, sans-serif;
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .main-content {
+      max-width: 1200px;
+      margin: 2.5rem auto;
+      padding: 0 2rem;
+    }
+
+    /* ===== NAVBAR - MOBILE FIRST ===== */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(93,155,255,0.1);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+      text-align: center;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .nav-btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      font-weight: 500;
+      font-size: 0.85rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: var(--font-sans);
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-gradient);
+      color: white;
+      box-shadow: 0 8px 20px -8px var(--accent);
+    }
+
+    /* ===== PAGE CONTAINER ===== */
+    .page {
+      display: none;
+      animation: fadeIn 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--accent-gradient);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .section-title:hover::after {
+      width: 100px;
+    }
+
+    /* ===== HOME PAGE - MOBILE OPTIMIZED ===== */
+    .home-container {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 3rem;
+      min-height: calc(100vh - 200px);
+    }
+
+    .home-content {
+      flex: 1;
+      text-align: center;
+    }
+
+    .greeting {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-bottom: 1.2rem;
+    }
+
+    .home-content h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+      color: var(--primary);
+    }
+
+    .home-content .title {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .home-content .description {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      max-width: 500px;
+      line-height: 1.7;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 280px;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: white;
+      box-shadow: 0 10px 25px -8px var(--accent);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 20px 35px -10px var(--accent);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+      background: var(--accent-soft);
+    }
+
+    .home-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .image-frame {
+      width: 260px;
+      height: 260px;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      33% { transform: translateY(-10px) rotate(1deg); }
+      66% { transform: translateY(5px) rotate(-1deg); }
+    }
+
+    .image-frame img {
+      width: 94%;
+      height: 94%;
+      border-radius: inherit;
+      object-fit: cover;
+      border: 4px solid white;
+    }
+
+    /* ===== ABOUT PAGE - MOBILE OPTIMIZED ===== */
+    .about-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-container::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    .about-image {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-image-frame {
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto;
+      aspect-ratio: 1/1.2;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transform: rotate(1deg);
+      transition: transform 0.3s;
+    }
+
+    .about-image-frame:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .about-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-content {
+      flex: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-content h2 {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+
+    .about-content p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.7rem 1rem;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .info-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-item i {
+      color: var(--accent);
+      font-size: 1.1rem;
+      width: 22px;
+    }
+
+    .cv-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-cv {
+      background: var(--primary);
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.95rem;
+      justify-content: center;
+    }
+
+    .btn-cv:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px -10px var(--accent);
+    }
+
+    .btn-cv-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.3s;
+      font-weight: 500;
+      font-size: 0.95rem;
+      justify-content: center;
+    }
+
+    .btn-cv-outline:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* ===== EDUCATION PAGE - MOBILE OPTIMIZED ===== */
+    .education-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 0;
+      background: var(--accent-gradient);
+      transition: height 0.3s;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: transparent;
+    }
+
+    .edu-card:hover::before {
+      height: 100%;
+    }
+
+    .edu-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+      color: var(--primary);
+    }
+
+    .edu-institution {
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+    }
+
+    .edu-year {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .edu-card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ===== SKILLS PAGE - MOBILE OPTIMIZED ===== */
+    .skills-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .skill-category:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .skill-category h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      color: var(--primary);
+    }
+
+    .skill-category h3 i {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.4rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-tag {
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: var(--accent-gradient);
+      color: white;
+      border-color: transparent;
+      transform: scale(1.03);
+    }
+
+    /* ===== CERTIFICATIONS PAGE - MOBILE OPTIMIZED ===== */
+    .certifications-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .cert-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .cert-icon {
+      width: 45px;
+      height: 45px;
+      background: var(--accent-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cert-icon i {
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+
+    .cert-header h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .cert-issuer {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .cert-date {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .cert-date i {
+      color: var(--accent);
+      width: 16px;
+      font-size: 0.85rem;
+    }
+
+    .cert-id {
+      background: var(--bg);
+      padding: 0.5rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin: 0.8rem 0;
+      border: 1px dashed var(--accent);
+      font-family: monospace;
+      word-break: break-all;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .cert-id i {
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    .cert-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.2rem;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .cert-link:hover {
+      background: var(--accent);
+      gap: 0.8rem;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -8px var(--accent);
+    }
+
+    /* ===== PROJECTS PAGE - MOBILE OPTIMIZED ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .tech-badge {
+      padding: 0.25rem 0.8rem;
+      background: var(--accent-soft);
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .project-description {
+      color: var(--text-light);
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .project-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .project-link:hover {
+      gap: 0.8rem;
+      color: var(--primary);
+    }
+
+    /* ===== DESIGNS PAGE - MOBILE OPTIMIZED ===== */
+    .designs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .design-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid var(--border);
+    }
+
+    .design-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .design-image {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .design-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .design-card:hover .design-image img {
+      transform: scale(1.05);
+    }
+
+    .design-info {
+      padding: 1.2rem;
+    }
+
+    .design-info h4 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: var(--primary);
+    }
+
+    .design-category {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      background: var(--accent-soft);
+      border-radius: 40px;
+    }
+
+    /* ===== CONTACT PAGE - MOBILE OPTIMIZED ===== */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-info h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .contact-detail:hover {
+      background: var(--bg);
+      transform: translateX(5px);
+    }
+
+    .contact-detail i {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 15px -5px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .contact-detail a, .contact-detail span {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      word-break: break-word;
+    }
+
+    .contact-detail a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      justify-content: center;
+    }
+
+    .social-link {
+      width: 45px;
+      height: 45px;
+      background: var(--bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 1px solid var(--border);
+      font-size: 1.2rem;
+    }
+
+    .social-link:hover {
+      background: var(--accent-gradient);
+      color: white;
+      transform: translateY(-5px) scale(1.1);
+      border-color: transparent;
+      box-shadow: 0 10px 20px -8px var(--accent);
+    }
+
+    .cv-download {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: var(--bg);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cv-download h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+    }
+
+    .cv-download a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 2rem;
+      background: var(--accent-gradient);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s;
+      box-shadow: 0 15px 30px -10px var(--accent);
+    }
+
+    .cv-download a:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 25px 40px -15px var(--accent);
+    }
+
+    /* ===== MODAL - MOBILE OPTIMIZED ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 500px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: modalEnter 0.4s ease;
+    }
+
+    @keyframes modalEnter {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .close-modal {
+      font-size: 2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: color 0.2s;
+      line-height: 1;
+    }
+
+    .close-modal:hover {
+      color: var(--accent);
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .modal-image {
+      padding: 1.2rem;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-image img {
+      max-width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+
+    .modal-details {
+      padding: 1.2rem;
+    }
+
+    .modal-details .design-category {
+      margin-bottom: 0.8rem;
+      display: inline-block;
+    }
+
+    .modal-details p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-light);
+    }
+
+    /* ===== TABLET AND DESKTOP BREAKPOINTS ===== */
+    @media (min-width: 640px) {
+      .nav-container {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      
+      .logo {
+        font-size: 1.6rem;
+      }
+      
+      .nav-links {
+        width: auto;
+      }
+      
+      .home-container {
+        flex-direction: row;
+        text-align: left;
+        gap: 4rem;
+      }
+      
+      .home-content {
+        text-align: left;
+      }
+      
+      .home-content h1 {
+        font-size: 3rem;
+      }
+      
+      .cta-buttons {
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+      
+      .btn {
+        width: auto;
+      }
+      
+      .image-frame {
+        width: 320px;
+        height: 320px;
+      }
+      
+      .about-container {
+        flex-direction: row;
+        padding: 2rem;
+      }
+      
+      .about-content h2 {
+        text-align: left;
+      }
+      
+      .about-content p {
+        text-align: left;
+      }
+      
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .cv-actions {
+        flex-direction: row;
+      }
+      
+      .education-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .certifications-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .designs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .contact-container {
+        grid-template-columns: 1.5fr 1fr;
+        padding: 2rem;
+      }
+      
+      .contact-info h2 {
+        text-align: left;
+      }
+      
+      .social-links {
+        justify-content: flex-start;
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .home-content h1 {
+        font-size: 4rem;
+      }
+      
+      .image-frame {
+        width: 380px;
+        height: 380px;
+      }
+      
+      .education-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .skills-container {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      
+      .certifications-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .designs-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">SRIJAN ACHARYA</div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-page="home">Home</button>
+        <button class="nav-btn" data-page="about">About</button>
+        <button class="nav-btn" data-page="education">Education</button>
+        <button class="nav-btn" data-page="skills">Skills</button>
+        <button class="nav-btn" data-page="certifications">Certifications</button>
+        <button class="nav-btn" data-page="projects">Projects</button>
+        <button class="nav-btn" data-page="designs">Designs</button>
+        <button class="nav-btn" data-page="contact">Contact</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+      <div class="home-container">
+        <div class="home-content">
+          <span class="greeting">👋 नमस्ते, I'm</span>
+          <h1>Srijan Acharya</h1>
+          <div class="title">BIM Student · Graphic Designer · Developer</div>
+          <p class="description">
+            A motivated Bachelor of Information Management student with a passion for creating meaningful digital experiences through code and design.
+          </p>
+          <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="navigateTo('projects')">
+              <i class="fas fa-eye"></i> View Projects
+            </button>
+            <button class="btn btn-outline" onclick="navigateTo('contact')">
+              <i class="fas fa-comment"></i> Contact Me
+            </button>
+          </div>
+        </div>
+        <div class="home-image">
+          <div class="image-frame">
+            <img src="profile photo.png" alt="Srijan Acharya" onerror="this.src='https://placehold.co/400/0a192f/ffffff?text=Srijan'">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page">
+      <div class="about-container">
+        <div class="about-image">
+          <div class="about-image-frame">
+            <img src="IMG_5905.jpeg" alt="Srijan Portrait" onerror="this.src='https://placehold.co/600x700/0a192f/ffffff?text=Srijan'">
+          </div>
+        </div>
+        <div class="about-content">
+          <h2>About Me</h2>
+          <p>
+            I'm a BIM student at Prime College, passionate about bridging the gap between business and technology. My journey combines software development, graphic design, and business administration to create holistic solutions that make a difference.
+          </p>
+          <p>
+            I've worked with brands like Lost Stories and Holy Education Foundation, creating visual identities and digital content that resonate with audiences. Every project is an opportunity to learn, innovate, and push creative boundaries.
+          </p>
+          <div class="info-grid">
+            <div class="info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Kathmandu, Nepal</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-envelope"></i>
+              <span>888srijanacharya@gmail.com</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-phone"></i>
+              <span>+977-9849756474</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-laptop-code"></i>
+              <span>Available for work</span>
+            </div>
+          </div>
+          <div class="cv-actions">
+            <a href="cv_srijan.pdf" download class="btn-cv">
+              <i class="fas fa-download"></i> Download CV
+            </a>
+            <a href="#" class="btn-cv-outline" onclick="navigateTo('contact')">
+              <i class="fas fa-paper-plane"></i> Hire Me
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION PAGE -->
+    <section id="education" class="page">
+      <h2 class="section-title">Education</h2>
+      <div class="education-container">
+        <div class="edu-card">
+          <h3>Bachelor of Information Management</h3>
+          <div class="edu-institution">Prime College · Tribhuvan University</div>
+          <span class="edu-year">2023 - Present</span>
+          <p>Focus on software development, database management, and business administration. Working on practical projects alongside coursework with strong academic performance.</p>
+        </div>
+        <div class="edu-card">
+          <h3>+2 Science</h3>
+          <div class="edu-institution">Gorkha International</div>
+          <span class="edu-year">2020 - 2022</span>
+          <p>Completed higher secondary education with Science stream. Built strong analytical and problem-solving foundations with focus on mathematics and computer science.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS PAGE -->
+    <section id="skills" class="page">
+      <h2 class="section-title">Skills & Expertise</h2>
+      <div class="skills-container">
+        <div class="skill-category">
+          <h3><i class="fas fa-code"></i> Technical Skills</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">PHP</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-paint-brush"></i> Design Tools</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Adobe Illustrator</span>
+            <span class="skill-tag">Photoshop</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Canva</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-briefcase"></i> Professional</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Project Management</span>
+            <span class="skill-tag">Teamwork</span>
+            <span class="skill-tag">Leadership</span>
+            <span class="skill-tag">Communication</span>
+            <span class="skill-tag">Problem Solving</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-language"></i> Languages</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Nepali (Native)</span>
+            <span class="skill-tag">English (Fluent)</span>
+            <span class="skill-tag">Hindi (Fluent)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS PAGE - WITH CORRECT REDIRECTS -->
+    <section id="certifications" class="page">
+      <h2 class="section-title">Licenses & Certifications</h2>
+      <div class="certifications-container">
+        <!-- Canva Certification - CORRECT URL -->
+        <div class="cert-card">
+          <div class="cert-header">
+            <div class="cert-icon">
+              <i class="fas fa-paint-brush"></i>
+            </div>
+            <h3>Use Canva to Design Digital Course Collateral</h3>
+          </div>
+          <div class="cert-issuer">
+            <i class="fas fa-certificate"></i> Coursera
+          </div>
+          <div class="cert-date">
+            <i class="far fa-calendar-alt"></i>
+            <span>Issued Feb 2026</span>
+          </div>
+          <div class="cert-id">
+            <i class="fas fa-id-card"></i> ALVG82D6BXQW
+          </div>
+          <a href="https://www.coursera.org/account/accomplishments/records/ALVG82D6BXQW" class="cert-link" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-external-link-alt"></i> Show credential
+          </a>
+        </div>
+
+        <!-- HubSpot Certification - CORRECT URL -->
+        <div class="cert-card">
+          <div class="cert-header">
+            <div class="cert-icon">
+              <i class="fab fa-hubspot"></i>
+            </div>
+            <h3>Social Media Marketing</h3>
+          </div>
+          <div class="cert-issuer">
+            <i class="fas fa-certificate"></i> HubSpot Academy
+          </div>
+          <div class="cert-date">
+            <i class="far fa-calendar-alt"></i>
+            <span>Issued Feb 2026 · Expires Mar 2028</span>
+          </div>
+          <div class="cert-id">
+            <i class="fas fa-id-card"></i> c2d91f39582d403baad7a636f71ff69
+          </div>
+          <a href="https://app.hubspot.com/academy/achievements/c2d91f39582d403baad7a636f71ff69" class="cert-link" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-external-link-alt"></i> Show credential
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS PAGE -->
+    <section id="projects" class="page">
+      <h2 class="section-title">Coding Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-title">
+            <i class="fas fa-camera"></i> Photography Gears Rental
+          </div>
+          <div class="project-tech">
+            <span class="tech-badge">HTML</span>
+            <span class="tech-badge">CSS</span>
+            <span class="tech-badge">JS</span>
+            <span class="tech-badge">PHP</span>
+            <span class="tech-badge">MySQL</span>
+          </div>
+          <p class="project-description">Complete rental management system with inventory tracking, customer management, and booking system. Features real-time availability and payment integration.</p>
+          <a href="https://github.com/Srijan2025" class="project-link" target="_blank" rel="noopener noreferrer">
+            View on GitHub <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        
+        <div class="project-card">
+          <div class="project-title">
+            <i class="fas fa-blog"></i> Blog Site
+          </div>
+          <div class="project-tech">
+            <span class="tech-badge">HTML</span>
+            <span class="tech-badge">CSS</span>
+            <span class="tech-badge">JS</span>
+            <span class="tech-badge">PHP</span>
+          </div>
+          <p class="project-description">Dynamic blog platform with user authentication, post creation, comment system, and admin dashboard. Responsive design with modern UI.</p>
+          <a href="https://github.com/Srijan2025" class="project-link" target="_blank" rel="noopener noreferrer">
+            View on GitHub <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        
+        <div class="project-card">
+          <div class="project-title">
+            <i class="fas fa-bicycle"></i> Cycle Gears Rental
+          </div>
+          <div class="project-tech">
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">Flask</span>
+            <span class="tech-badge">SQLite</span>
+          </div>
+          <p class="project-description">Rental system for cycle gears with inventory management, customer database, and rental tracking. Includes reporting and analytics features.</p>
+          <a href="https://github.com/Srijan2025" class="project-link" target="_blank" rel="noopener noreferrer">
+            View on GitHub <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESIGNS PAGE - WITH ALL NEW DESIGNS ADDED -->
+    <section id="designs" class="page">
+      <h2 class="section-title">Graphic Design Portfolio</h2>
+      <div class="designs-grid" id="designsGrid"></div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page">
+      <h2 class="section-title">Contact Me</h2>
+      <div class="contact-container">
+        <div class="contact-info">
+          <h2>Let's Connect</h2>
+          <div class="contact-detail">
+            <i class="fas fa-phone-alt"></i>
+            <span>+977-9849756474</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:888srijanacharya@gmail.com">888srijanacharya@gmail.com</a>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Kalanki, Kathmandu, Nepal</span>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/Srijan2025" class="social-link" target="_blank" rel="noopener noreferrer" title="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/srijan-acharya-baba93341" class="social-link" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://www.instagram.com/loststories097/" class="social-link" target="_blank" rel="noopener noreferrer" title="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+        <div class="cv-download">
+          <h3>Download CV</h3>
+          <a href="cv_srijan.pdf" download>
+            <i class="fas fa-download"></i> Download PDF
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DESIGN MODAL -->
+  <div class="modal" id="designModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Design Title</h3>
+        <button class="close-modal" id="closeModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-image">
+          <img id="modalImage" src="" alt="Design">
+        </div>
+        <div class="modal-details">
+          <span class="design-category" id="modalCategory"></span>
+          <p id="modalDescription" style="margin-top: 1rem;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete design data with all your designs - UPDATED WITH NEW FILES
+    const designs = [
+      // Lost Stories Designs
+      {
+        src: "Nischal Basnet & Swastima Khadka Cheer for Nepal at T20 World Cup.jpeg",
+        title: "Lost Stories - Nischal Basnet & Swastima Khadka",
+        description: "Popular actors Nischal Basnet and Swastima Khadka were spotted enjoying today's T20 World Cup clash between Nepal and West Indies, proudly supporting Team Nepal and celebrating the spirit of Nepali cricket.",
+        category: "Lost Stories"
+      },
+      {
+        src: "IMG_5570.jpeg",
+        title: "Lost Stories - Out of Super 8",
+        description: "Nepal is officially out of the Super 8 race after losing to West Indies by 9 wickets. Match coverage and analysis by Lost Stories.",
+        category: "Lost Stories"
+      },
+      {
+        src: "IMG_5551.jpeg",
+        title: "Lost Stories - Match Schedule",
+        description: "Today's match schedule: Nepal vs West Indies at Wankhede Stadium, Mumbai (11:15 AM onwards) and India vs Pakistan at R. Premadasa Stadium, Colombo (7:15 PM onwards).",
+        category: "Lost Stories"
+      },
+      {
+        src: "IMG_5408.jpeg",
+        title: "Lost Stories - Balen Shah Meets Aashika Tamang",
+        description: "Balen Shah meets with Dhading-1 candidate Aashika Tamang at Dhading. Together for change. Political coverage by Lost Stories.",
+        category: "Lost Stories"
+      },
+      {
+        src: "IMG_5354.jpeg",
+        title: "Lost Stories - Cricket Scorecard",
+        description: "Detailed cricket scorecard and match analysis from recent matches. Lost Stories brings you comprehensive cricket coverage.",
+        category: "Lost Stories"
+      },
+      {
+        src: "IMG_5244.jpeg",
+        title: "Lost Stories - Dale Steyn News",
+        description: "CAN President Chand announces: 'After the board's official decision, we will definitely approach Dale Steyn!' Exclusive cricket news from Lost Stories.",
+        category: "Lost Stories"
+      },
+      
+      // Holy Education Designs
+      {
+        src: "Ghorahi Office.png",
+        title: "Holy Education - Student Visa Services",
+        description: "Student study visa services including visa eligibility assessment, university consultation, and document preparation. Contact Ghorahi or Tulsipur office.",
+        category: "Holy Education"
+      },
+      {
+        src: "Ghorahi Office.jpeg",
+        title: "Holy Education - International Study Destinations",
+        description: "Study in Canada, Australia, South Korea, and Japan. Meet our CEO Mr. Postak Acharya. Contact Ghorahi or Tulsipur office.",
+        category: "Holy Education"
+      },
+      {
+        src: "Ghorahi Office - 6.jpeg",
+        title: "Holy Education Foundation - Ghorahi",
+        description: "Holy Education Foundation at Ghorahi 15, Dang. Contact our Ghorahi and Tulsipur offices for study abroad opportunities.",
+        category: "Holy Education"
+      },
+      {
+        src: "Ghorahi Office - 4.png",
+        title: "Holy Education Foundation - Contact Info",
+        description: "Holy Education Foundation serving students from Ghorahi and Tulsipur. Contact us for study abroad consultations.",
+        category: "Holy Education"
+      },
+      {
+        src: "Ghorahi Office - 2.png",
+        title: "Holy Education - Study in Japan, Australia, Canada, South Korea",
+        description: "Study in Japan, Australia, Canada, and South Korea. Contact our Ghorahi and Tulsipur offices for more information.",
+        category: "Holy Education"
+      },
+      {
+        src: "Ghorahi Office - 2.jpeg",
+        title: "Holy Education - Australia Study Visa Grant",
+        description: "Congratulations to Mr. Abin Adhikari on Australia study visa grant! Holy Education Foundation makes dreams come true.",
+        category: "Holy Education"
+      },
+      {
+        src: "Ghorahi Office - 1.png",
+        title: "Holy Education - Study Abroad",
+        description: "Study abroad with top ranked universities, bright career prospects, endless opportunities. Study gap accepted, admission without IELTS. Contact and enroll now.",
+        category: "Holy Education"
+      }
+    ];
+
+    // Page navigation
+    const pages = document.querySelectorAll('.page');
+    const navBtns = document.querySelectorAll('.nav-btn');
+
+    function navigateTo(pageId) {
+      pages.forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      
+      navBtns.forEach(btn => {
+        btn.classList.remove('active');
+        if(btn.dataset.page === pageId) {
+          btn.classList.add('active');
+        }
+      });
+      
+      // Scroll to top when navigating
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigateTo(btn.dataset.page);
+      });
+    });
+
+    // Render designs gallery
+    function renderDesigns() {
+      const grid = document.getElementById('designsGrid');
+      if(!grid) return;
+      
+      grid.innerHTML = '';
+      designs.forEach((design, index) => {
+        const card = document.createElement('div');
+        card.className = 'design-card';
+        card.innerHTML = `
+          <div class="design-image">
+            <img src="${design.src}" alt="${design.title}" onerror="this.src='https://placehold.co/600x400/0a192f/ffffff?text=Design'">
+          </div>
+          <div class="design-info">
+            <h4>${design.title}</h4>
+            <span class="design-category">${design.category}</span>
+          </div>
+        `;
+        card.addEventListener('click', () => openModal(index));
+        grid.appendChild(card);
+      });
+    }
+
+    // Modal functionality
+    const modal = document.getElementById('designModal');
+    const modalImg = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDescription');
+    const modalCat = document.getElementById('modalCategory');
+    const closeModal = document.getElementById('closeModal');
+
+    function openModal(index) {
+      const design = designs[index];
+      modalImg.src = design.src;
+      modalTitle.textContent = design.title;
+      modalDesc.textContent = design.description;
+      modalCat.textContent = design.category;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    closeModal.addEventListener('click', () => {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Initialize
+    renderDesigns();
+    window.navigateTo = navigateTo;
+  </script>
+</body>
+</html>
